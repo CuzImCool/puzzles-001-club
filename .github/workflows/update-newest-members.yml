@@ -1,6 +1,10 @@
 name: Update newest Chess.com club members
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update-newest-members.yml'
   workflow_dispatch:
   schedule:
     - cron: "17 */12 * * *"
