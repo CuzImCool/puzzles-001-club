@@ -142,11 +142,81 @@ html,body{
 .ww-intro-title{color:var(--amber);font-size:21px;font-weight:bold;margin-bottom:8px}
 .ww-intro-text{color:#e9ded0;font-size:15px;line-height:1.7}
 
-/* MEMBERS */
+/* COMMUNITY MEMBER GOAL */
 
-.ww-count{text-align:center;color:var(--amber);font-size:31px;font-weight:bold;margin:3px 0}
-.ww-count-label{text-align:center;color:#d8c8b5;font-size:12px;letter-spacing:2px;margin-bottom:14px}
-.ww-member-status{text-align:center;color:#c7b9a9;font-size:12px}
+.ww-count{
+  text-align:center;
+  color:var(--amber);
+  font-size:31px;
+  font-weight:bold;
+  margin:3px 0;
+}
+
+.ww-count-label{
+  text-align:center;
+  color:#d8c8b5;
+  font-size:12px;
+  letter-spacing:2px;
+  margin-bottom:16px;
+}
+
+.ww-goal-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#f5dfc8;
+  font-size:13px;
+  margin-bottom:9px;
+  gap:8px;
+}
+
+.ww-goal-heading strong{
+  color:var(--amber);
+  white-space:nowrap;
+}
+
+.ww-goal-track{
+  width:100%;
+  height:15px;
+  background:#090c12;
+  border:1px solid #a9652c;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.6);
+}
+
+.ww-goal-fill{
+  width:0%;
+  height:100%;
+  border-radius:20px;
+  background:linear-gradient(
+    90deg,
+    #e66a17,
+    #ff922e,
+    #ffc06b
+  );
+  box-shadow:0 0 10px rgba(255,146,46,.5);
+  transition:width 1.2s ease;
+}
+
+.ww-goal-percentage{
+  display:flex;
+  justify-content:space-between;
+  color:#c7b9a9;
+  font-size:12px;
+  margin-top:9px;
+}
+
+.ww-goal-percentage strong{
+  color:var(--orange);
+}
+
+.ww-member-status{
+  text-align:center;
+  color:#c7b9a9;
+  font-size:12px;
+  margin-top:13px;
+}
 
 /* PLAYER CARDS */
 
@@ -257,12 +327,28 @@ html,body{
     </div>
   </div>
 
- 
-  <!-- MEMBERS -->
+  <!-- COMMUNITY AND 100 MEMBER GOAL -->
   <div class="ww-panel">
     <h3 class="ww-heading">♟ OUR COMMUNITY ♟</h3>
+
     <div class="ww-count" id="ww-count">...</div>
+
     <div class="ww-count-label">CLUB MEMBERS</div>
+
+    <div class="ww-goal-heading">
+      <span>🏆 100 MEMBER GOAL</span>
+      <strong id="ww-goal-count">0 / 100</strong>
+    </div>
+
+    <div class="ww-goal-track">
+      <div class="ww-goal-fill" id="ww-goal-fill"></div>
+    </div>
+
+    <div class="ww-goal-percentage">
+      <span id="ww-goal-percent">0% completed</span>
+      <strong id="ww-goal-remaining">100 to go!</strong>
+    </div>
+
     <div class="ww-member-status" id="ww-count-status">
       Loading live club information...
     </div>
@@ -300,7 +386,7 @@ html,body{
     PUZZLES 001 CLUB
     <span>♟</span>
     <br>
-    
+    THINK SMARTER · PLAY BETTER
   </div>
 
 </div>
@@ -309,10 +395,36 @@ html,body{
 (function(){
 
   var club="puzzles-001-club";
+  var goal=100;
 
   var count=document.getElementById("ww-count");
   var countStatus=document.getElementById("ww-count-status");
   var newest=document.getElementById("ww-newest");
+
+  /* UPDATE 100 MEMBER GOAL */
+
+  function updateGoal(total){
+
+    var progress=Math.min(100,Math.max(0,(total/goal)*100));
+    var remaining=Math.max(0,goal-total);
+
+    document.getElementById("ww-goal-fill").style.width=
+      progress+"%";
+
+    document.getElementById("ww-goal-count").textContent=
+      Math.min(total,goal)+" / "+goal;
+
+    document.getElementById("ww-goal-percent").textContent=
+      Math.floor(progress)+"% completed";
+
+    document.getElementById("ww-goal-remaining").textContent=
+      remaining===0?"🎉 GOAL REACHED!":remaining+" to go!";
+
+    if(total>=goal){
+      document.getElementById("ww-goal-fill").style.background=
+        "linear-gradient(90deg,#ff922e,#ffd17e,#fff0dc)";
+    }
+  }
 
   /* OWNER AVATAR */
 
@@ -336,13 +448,21 @@ html,body{
       return r.json();
     })
     .then(function(data){
+
       if(typeof data.members_count==="number"){
-        count.textContent=data.members_count.toLocaleString();
+
+        var total=data.members_count;
+
+        count.textContent=total.toLocaleString();
         countStatus.textContent="Live club member count";
+
+        updateGoal(total);
+
       }else{
         count.textContent="♟";
         countStatus.textContent="Welcome to our community!";
       }
+
     })
     .catch(function(){
       count.textContent="♟";
@@ -362,17 +482,22 @@ html,body{
       var seen={};
 
       ["weekly","monthly","all_time"].forEach(function(period){
+
         if(!Array.isArray(data[period]))return;
 
         data[period].forEach(function(member){
+
           var username=member.username;
+
           if(!username||seen[username.toLowerCase()])return;
 
           seen[username.toLowerCase()]=true;
+
           all.push({
             username:username,
             joined:Number(member.joined)||0
           });
+
         });
       });
 
@@ -430,6 +555,7 @@ html,body{
             if(profile.avatar)img.src=profile.avatar;
           })
           .catch(function(){});
+
       });
 
     })
