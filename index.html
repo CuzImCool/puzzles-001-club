@@ -2,33 +2,24 @@
 <style>
 html,body{
   margin:0!important;padding:0!important;
-  background:#0b0c10!important;
-  overflow-x:hidden!important;
+  background:#0b0c10!important;overflow-x:hidden!important;
 }
 #weshallwin,#weshallwin *{box-sizing:border-box}
-
 #weshallwin{
-  --orange:#ff922e;
-  --amber:#ffc06b;
-  --cream:#fff0dc;
-  width:100%;max-width:460px;
-  margin:0 auto;padding:12px;
+  --orange:#ff922e;--amber:#ffc06b;--cream:#fff0dc;
+  width:100%;max-width:460px;margin:0 auto;padding:12px;
   background:#0b0c10;color:var(--cream);
   font-family:Georgia,"Times New Roman",serif;
-  line-height:1.5;
-  border:2px solid var(--orange);
+  line-height:1.5;border:2px solid var(--orange);
   box-shadow:0 0 13px rgba(255,146,46,.2);
 }
-
 #weshallwin .ww-panel{
   background:linear-gradient(145deg,#171b25,#10131b);
-  border:1.5px solid #b96b27;
-  border-radius:17px;padding:18px;
-  margin-bottom:13px;
+  border:1.5px solid #b96b27;border-radius:17px;
+  padding:18px;margin-bottom:13px;
   transition:border-color .2s;
 }
 #weshallwin .ww-panel:hover{border-color:var(--orange)}
-
 #ww-header{text-align:center;padding:23px 15px!important}
 .ww-pieces{color:var(--amber);font-size:25px;letter-spacing:15px;margin-bottom:9px}
 .ww-welcome{color:var(--orange);font-size:13px;letter-spacing:4px;font-style:italic}
@@ -37,102 +28,52 @@ html,body{
   letter-spacing:3px;font-weight:bold;line-height:1.4;
   margin:4px 0 10px;overflow-wrap:anywhere;
 }
-.ww-description{color:#eee3d6;font-size:15px;line-height:1.7;margin:0}
-
 .ww-heading{
-  text-align:center;color:var(--amber);
-  font-size:16px;letter-spacing:2.5px;
-  font-weight:bold;margin:0 0 17px;
+  text-align:center;color:var(--amber);font-size:16px;
+  letter-spacing:2.5px;font-weight:bold;margin:0 0 17px;
   text-transform:uppercase;
 }
 
-/* SMALLER OWNER PROFILE */
+/* OWNER */
 
 .ww-owner{text-align:center;padding:20px 15px!important}
-
 .ww-flame{
-  position:relative;
-  width:112px;height:112px;
-  margin:7px auto 16px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  isolation:isolate;
+  position:relative;width:112px;height:112px;
+  margin:7px auto 16px;display:flex;
+  align-items:center;justify-content:center;isolation:isolate;
 }
-
 .ww-flame:before{
-  content:"";
-  position:absolute;
-  inset:-4px;
-  border-radius:50%;
-  background:conic-gradient(
-    from 0deg,
-    #ff4d00,#ffb000,#fff0a0,#ff6500,
-    #ff2600,#ffb000,#ff4d00
-  );
-  animation:orangeFire 3s linear infinite;
-  filter:blur(2px);
-  z-index:-1;
+  content:"";position:absolute;inset:-4px;border-radius:50%;
+  background:conic-gradient(from 0deg,#ff4d00,#ffb000,#fff0a0,#ff6500,#ff2600,#ffb000,#ff4d00);
+  animation:orangeFire 3s linear infinite;filter:blur(2px);z-index:-1;
 }
-
 .ww-flame:after{
-  content:"";
-  position:absolute;
-  inset:-8px;
-  border-radius:50%;
+  content:"";position:absolute;inset:-8px;border-radius:50%;
   border:2px solid rgba(255,135,30,.55);
-  box-shadow:
-    0 0 7px #ff8a20,
-    0 0 15px rgba(255,100,0,.7),
-    0 0 24px rgba(255,65,0,.3);
-  animation:firePulse 1.8s ease-in-out infinite alternate;
-  z-index:-2;
+  box-shadow:0 0 7px #ff8a20,0 0 15px rgba(255,100,0,.7),0 0 24px rgba(255,65,0,.3);
+  animation:firePulse 1.8s ease-in-out infinite alternate;z-index:-2;
 }
-
 .ww-owner-avatar{
-  width:102px;height:102px;
-  border-radius:50%;
-  object-fit:cover;
-  border:3px solid #ffb04b;
-  display:block;
-  background:#171923;
+  width:102px;height:102px;border-radius:50%;
+  object-fit:cover;border:3px solid #ffb04b;
+  display:block;background:#171923;
 }
-
 @keyframes orangeFire{to{transform:rotate(360deg)}}
 @keyframes firePulse{
   from{transform:scale(.97);opacity:.7}
   to{transform:scale(1.04);opacity:1}
 }
+.ww-owner-name{color:var(--amber);font-size:25px;font-weight:bold;overflow-wrap:anywhere}
+.ww-owner-role{color:var(--orange);font-size:14px;font-style:italic;margin-top:4px}
+.ww-owner-bio{color:#e9ded0;font-size:14px;margin-top:13px;line-height:1.7}
 
-.ww-owner-name{
-  color:var(--amber);
-  font-size:25px;font-weight:bold;
-  overflow-wrap:anywhere;
-}
-.ww-owner-role{
-  color:var(--orange);
-  font-size:14px;font-style:italic;
-  margin-top:4px;
-}
-.ww-owner-bio{
-  color:#e9ded0;font-size:14px;
-  margin-top:13px;line-height:1.7;
-}
+/* MEMBER GOAL */
 
-/* COMMUNITY MEMBER GOAL */
-
-.ww-count{
-  text-align:center;color:var(--amber);
-  font-size:31px;font-weight:bold;margin:3px 0;
-}
-.ww-count-label{
-  text-align:center;color:#d8c8b5;
-  font-size:12px;letter-spacing:2px;margin-bottom:16px;
-}
+.ww-count{text-align:center;color:var(--amber);font-size:31px;font-weight:bold;margin:3px 0}
+.ww-count-label{text-align:center;color:#d8c8b5;font-size:12px;letter-spacing:2px;margin-bottom:16px}
 .ww-goal-heading{
-  display:flex;justify-content:space-between;
-  align-items:center;color:#f5dfc8;
-  font-size:13px;margin-bottom:9px;gap:8px;
+  display:flex;justify-content:space-between;align-items:center;
+  color:#f5dfc8;font-size:13px;margin-bottom:9px;gap:8px;
 }
 .ww-goal-heading strong{color:var(--amber);white-space:nowrap}
 .ww-goal-track{
@@ -146,23 +87,17 @@ html,body{
   box-shadow:0 0 10px rgba(255,146,46,.5);
   transition:width 1.2s ease;
 }
-.ww-goal-percentage{
-  display:flex;justify-content:space-between;
-  color:#c7b9a9;font-size:12px;margin-top:9px;
-}
+.ww-goal-percentage{display:flex;justify-content:space-between;color:#c7b9a9;font-size:12px;margin-top:9px}
 .ww-goal-percentage strong{color:var(--orange)}
-.ww-member-status{
-  text-align:center;color:#c7b9a9;
-  font-size:12px;margin-top:13px;
-}
+.ww-member-status{text-align:center;color:#c7b9a9;font-size:12px;margin-top:13px}
 
 /* NEWEST MEMBERS */
 
 .ww-new-member-card{
   display:flex;align-items:center;gap:11px;
   background:#0e121b;border:1px solid #a9652c;
-  border-radius:12px;padding:11px;
-  margin-bottom:9px;min-height:69px;
+  border-radius:12px;padding:11px;margin-bottom:9px;
+  min-height:69px;
   transition:background .2s,border-color .2s,transform .2s;
 }
 .ww-new-member-card:hover{
@@ -170,7 +105,6 @@ html,body{
   transform:translateY(-2px);
 }
 .ww-new-member-card:last-child{margin-bottom:0}
-
 .ww-new-member-avatar{
   width:46px;height:46px;flex-shrink:0;
   border-radius:50%;overflow:hidden;
@@ -178,28 +112,16 @@ html,body{
   background:#302014;border:2px solid var(--orange);
   color:var(--amber);font-size:18px;font-weight:bold;
 }
-.ww-new-member-avatar img{
-  width:100%;height:100%;object-fit:cover;display:block;
-}
+.ww-new-member-avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .ww-new-member-info{min-width:0;flex:1}
 .ww-new-member-name{
-  color:var(--amber);font-size:15px;
-  font-weight:bold;overflow-wrap:anywhere;
-  text-decoration:none;
+  color:var(--amber);font-size:15px;font-weight:bold;
+  overflow-wrap:anywhere;text-decoration:none;
 }
 .ww-new-member-name:hover{color:#fff0dc}
-.ww-new-member-date{
-  color:#c7b9a9;font-size:10px;
-  letter-spacing:.7px;margin-top:3px;
-}
-.ww-new-member-rank{
-  color:var(--orange);font-size:14px;
-  font-weight:bold;flex-shrink:0;padding-left:4px;
-}
-.ww-loading{
-  text-align:center;color:#d4b18b;
-  font-size:13px;padding:15px 5px;
-}
+.ww-new-member-date{color:#c7b9a9;font-size:10px;letter-spacing:.7px;margin-top:3px}
+.ww-new-member-rank{color:var(--orange);font-size:14px;font-weight:bold;flex-shrink:0;padding-left:4px}
+.ww-loading{text-align:center;color:#d4b18b;font-size:13px;padding:15px 5px}
 
 /* LINKS */
 
@@ -211,10 +133,7 @@ html,body{
   font-size:13px;font-weight:bold;letter-spacing:1.5px;
   transition:.2s ease;
 }
-.ww-link:first-of-type{
-  background:var(--orange);color:#17100a!important;
-  border-color:var(--orange);
-}
+.ww-link:first-of-type{background:var(--orange);color:#17100a!important;border-color:var(--orange)}
 .ww-link:hover{
   background:var(--amber);color:#17100a!important;
   border-color:var(--amber);
@@ -222,13 +141,7 @@ html,body{
   transform:translateY(-2px);
 }
 .ww-link:last-child{margin-bottom:0}
-
-/* FOOTER */
-
-.ww-footer{
-  text-align:center;padding:12px 5px 5px;
-  color:#c8ad91;font-size:11px;letter-spacing:2px;
-}
+.ww-footer{text-align:center;padding:12px 5px 5px;color:#c8ad91;font-size:11px;letter-spacing:2px}
 .ww-footer span{color:var(--orange)}
 </style>
 
@@ -244,28 +157,21 @@ html,body{
   <!-- OWNER -->
   <div class="ww-panel ww-owner">
     <h3 class="ww-heading">♔ CLUB OWNER ♔</h3>
-
     <a href="https://www.chess.com/member/puzzles_001"
-       target="_blank"
-       rel="noopener noreferrer"
+       target="_blank" rel="noopener noreferrer"
        style="display:block;text-decoration:none">
-
       <div class="ww-flame">
-        <img
-          class="ww-owner-avatar"
-          id="ww-owner-avatar"
-          src="https://www.chess.com/bundles/web/images/noavatar_l.84a92436.gif"
-          alt="Club owner">
+        <img class="ww-owner-avatar" id="ww-owner-avatar"
+             src="https://www.chess.com/bundles/web/images/noavatar_l.84a92436.gif"
+             alt="Club owner">
       </div>
-
       <div class="ww-owner-name">@puzzles_001</div>
     </a>
   </div>
 
-  <!-- COMMUNITY AND 100 MEMBER GOAL -->
+  <!-- MEMBER GOAL -->
   <div class="ww-panel">
     <h3 class="ww-heading">MEMBERS</h3>
-
     <div class="ww-count" id="ww-count">...</div>
     <div class="ww-count-label">CLUB MEMBERS</div>
 
@@ -305,19 +211,16 @@ html,body{
 
     <a class="ww-link"
        href="https://www.chess.com/clubs/events/puzzles-001-club"
-       target="_blank">★ CLUB EVENTS</a>
+       target="_blank" rel="noopener noreferrer">★ CLUB EVENTS</a>
 
     <a class="ww-link"
        href="https://www.chess.com/club/puzzles-001-club/members"
-       target="_blank">👥 ALL MEMBERS</a>
+       target="_blank" rel="noopener noreferrer">👥 ALL MEMBERS</a>
   </div>
 
   <div class="ww-footer">
-    <span>♟</span>
-    PUZZLES 001 CLUB
-    <span>♟</span>
+    <span>♟</span> PUZZLES 001 CLUB <span>♟</span>
   </div>
-
 </div>
 
 <script>
@@ -331,22 +234,15 @@ html,body{
   var newest=document.getElementById("ww-newest");
   var newestStatus=document.getElementById("ww-newest-status");
 
-  /* UPDATE MEMBER GOAL */
+  /* MEMBER GOAL */
 
   function updateGoal(total){
-
     var progress=Math.min(100,Math.max(0,total/goal*100));
     var remaining=Math.max(0,goal-total);
 
-    document.getElementById("ww-goal-fill").style.width=
-      progress+"%";
-
-    document.getElementById("ww-goal-count").textContent=
-      Math.min(total,goal)+" / "+goal;
-
-    document.getElementById("ww-goal-percent").textContent=
-      Math.floor(progress)+"% completed";
-
+    document.getElementById("ww-goal-fill").style.width=progress+"%";
+    document.getElementById("ww-goal-count").textContent=Math.min(total,goal)+" / "+goal;
+    document.getElementById("ww-goal-percent").textContent=Math.floor(progress)+"% completed";
     document.getElementById("ww-goal-remaining").textContent=
       remaining===0?"🎉 GOAL REACHED!":remaining+" to go!";
 
@@ -356,7 +252,7 @@ html,body{
     }
   }
 
-  /* LOAD OWNER AVATAR */
+  /* OWNER AVATAR */
 
   function loadOwnerAvatar(){
     fetch("https://api.chess.com/pub/player/puzzles_001")
@@ -372,28 +268,22 @@ html,body{
       .catch(function(){});
   }
 
-  /* LOAD MEMBER COUNT */
+  /* MEMBER COUNT */
 
   function loadMemberCount(){
-
     fetch("https://api.chess.com/pub/club/"+club)
       .then(function(r){
         if(!r.ok)throw new Error("Unavailable");
         return r.json();
       })
       .then(function(data){
-
         if(typeof data.members_count==="number"){
-          var total=data.members_count;
-
-          count.textContent=total.toLocaleString();
+          count.textContent=data.members_count.toLocaleString();
           countStatus.textContent="Live club member count";
-
-          updateGoal(total);
+          updateGoal(data.members_count);
         }else{
           throw new Error("Count unavailable");
         }
-
       })
       .catch(function(){
         count.textContent="--";
@@ -401,50 +291,67 @@ html,body{
       });
   }
 
-  /* FORMAT JOIN TIME */
+  /* JOIN DATE */
 
   function timeAgo(timestamp){
-
-    var seconds=Math.max(
-      0,
-      Math.floor(Date.now()/1000-timestamp)
-    );
+    var seconds=Math.max(0,Math.floor(Date.now()/1000-timestamp));
 
     if(seconds<60)return "JUST NOW";
 
     var minutes=Math.floor(seconds/60);
-    if(minutes<60){
-      return minutes+" MINUTE"+(minutes===1?"":"S")+" AGO";
-    }
+    if(minutes<60)return minutes+" MINUTE"+(minutes===1?"":"S")+" AGO";
 
     var hours=Math.floor(minutes/60);
-    if(hours<24){
-      return hours+" HOUR"+(hours===1?"":"S")+" AGO";
-    }
+    if(hours<24)return hours+" HOUR"+(hours===1?"":"S")+" AGO";
 
     var days=Math.floor(hours/24);
-    if(days<7){
-      return days+" DAY"+(days===1?"":"S")+" AGO";
-    }
+    if(days<7)return days+" DAY"+(days===1?"":"S")+" AGO";
 
     var weeks=Math.floor(days/7);
-    if(days<30){
-      return weeks+" WEEK"+(weeks===1?"":"S")+" AGO";
-    }
+    if(days<30)return weeks+" WEEK"+(weeks===1?"":"S")+" AGO";
 
     var months=Math.floor(days/30);
-    if(days<365){
-      return months+" MONTH"+(months===1?"":"S")+" AGO";
-    }
+    if(days<365)return months+" MONTH"+(months===1?"":"S")+" AGO";
 
     var years=Math.floor(days/365);
     return years+" YEAR"+(years===1?"":"S")+" AGO";
   }
 
-  /* LOAD PROFILE PICTURES ONE AT A TIME */
+  /* GET MEMBER DATA
+     Handles both the normal Chess.com response
+     and a wrapped response, without assuming
+     the arrays are at only one fixed level.
+  */
+
+  function findMemberGroups(obj,depth){
+    if(!obj || typeof obj!=="object" || depth>4)return null;
+
+    if(
+      Array.isArray(obj.weekly) ||
+      Array.isArray(obj.monthly) ||
+      Array.isArray(obj.all_time)
+    ){
+      return obj;
+    }
+
+    var keys=["data","members","response","result"];
+
+    for(var i=0;i<keys.length;i++){
+      if(obj[keys[i]]){
+        var found=findMemberGroups(obj[keys[i]],depth+1);
+        if(found)return found;
+      }
+    }
+
+    return null;
+  }
+
+  /* PROFILE AVATARS
+     Requests are made one at a time to reduce
+     the chance of Chess.com rate limiting.
+  */
 
   function loadAvatarsSequentially(members,index){
-
     if(index>=members.length)return;
 
     var member=members[index];
@@ -458,9 +365,7 @@ html,body{
         return r.json();
       })
       .then(function(profile){
-
         if(profile.avatar && member.avatarBox){
-
           var img=document.createElement("img");
           img.alt=member.username;
           img.src=profile.avatar;
@@ -473,44 +378,41 @@ html,body{
           member.avatarBox.textContent="";
           member.avatarBox.appendChild(img);
         }
-
       })
       .catch(function(){})
-
       .then(function(){
-        /* Wait for this request before starting the next */
         setTimeout(function(){
           loadAvatarsSequentially(members,index+1);
-        },250);
+        },500);
       });
   }
 
-  /* LOAD NEWEST MEMBERS */
+  /* NEWEST MEMBERS */
 
   function loadNewestMembers(){
 
-    newest.innerHTML=
-      '<div class="ww-loading">Finding the newest puzzle solvers...</div>';
+    newestStatus.textContent="Checking Chess.com for the newest members...";
 
-    newestStatus.textContent="Connecting to Chess.com...";
-
-    fetch("https://api.chess.com/pub/club/"+club+"/members")
+    fetch(
+      "https://api.chess.com/pub/club/"+club+"/members",
+      {cache:"no-store"}
+    )
       .then(function(r){
-        if(!r.ok)throw new Error("Member endpoint returned "+r.status);
+        if(!r.ok)throw new Error("Chess.com returned "+r.status);
         return r.json();
       })
       .then(function(response){
 
-        /* SUPPORT NORMAL AND WRAPPED RESPONSES */
+        var data=findMemberGroups(response,0);
 
-        var data=response.data||response;
-
-        if(data.data && !data.weekly && !data.monthly && !data.all_time){
-          data=data.data;
+        if(!data){
+          throw new Error("Could not find member groups in API response");
         }
 
         var all=[];
-        var seen={};
+        var seen=Object.create(null);
+
+        /* COLLECT ALL THREE GROUPS */
 
         ["weekly","monthly","all_time"].forEach(function(period){
 
@@ -520,45 +422,48 @@ html,body{
 
             if(!member || !member.username)return;
 
-            var username=String(member.username);
-            var key=username.toLowerCase();
+            var username=String(member.username).trim();
+            if(!username)return;
 
+            var key=username.toLowerCase();
             if(seen[key])return;
 
             seen[key]=true;
 
+            var joined=Number(member.joined);
+
+            if(!Number.isFinite(joined) || joined<=0)return;
+
             all.push({
               username:username,
-              joined:Number(member.joined)||0
+              joined:joined
             });
 
           });
         });
 
-        /* SORT ALL GROUPS BY JOIN DATE */
+        /* SORT BY ACTUAL JOIN TIMESTAMP */
 
         all.sort(function(a,b){
           return b.joined-a.joined;
         });
 
-        /* KEEP ONLY MEMBERS WITH A VALID JOIN DATE */
+        /* SELECT THE THREE NEWEST */
 
-        var dated=all.filter(function(member){
-          return member.joined>0;
-        });
-
-        var members=dated.slice(0,3);
-
-        newest.innerHTML="";
+        var members=all.slice(0,3);
 
         if(!members.length){
-
           newest.innerHTML=
-            '<div class="ww-loading">Chess.com did not provide join dates for this list. Please try again later.</div>';
+            '<div class="ww-loading">No member records are currently available.</div>';
 
-          newestStatus.textContent="No dated member records available";
+          newestStatus.textContent=
+            "Chess.com has not provided member information yet.";
           return;
         }
+
+        /* BUILD PROFILE CARDS */
+
+        newest.innerHTML="";
 
         var avatarMembers=[];
 
@@ -567,14 +472,14 @@ html,body{
           var card=document.createElement("div");
           card.className="ww-new-member-card";
 
-          /* AVATAR PLACEHOLDER */
+          /* AVATAR */
 
           var avatarBox=document.createElement("div");
           avatarBox.className="ww-new-member-avatar";
           avatarBox.textContent=
             member.username.charAt(0).toUpperCase();
 
-          /* MEMBER DETAILS */
+          /* DETAILS */
 
           var info=document.createElement("div");
           info.className="ww-new-member-info";
@@ -617,7 +522,7 @@ html,body{
         newestStatus.textContent=
           "THE 3 MOST RECENTLY JOINED MEMBERS";
 
-        /* LOAD AVATARS AFTER THE LIST IS ALREADY VISIBLE */
+        /* LOAD PICTURES AFTER CARDS APPEAR */
 
         loadAvatarsSequentially(avatarMembers,0);
 
@@ -625,10 +530,10 @@ html,body{
       .catch(function(error){
 
         newest.innerHTML=
-          '<div class="ww-loading">Could not load the member list. Please try again later.</div>';
+          '<div class="ww-loading">Could not connect to Chess.com member data. Please try again later.</div>';
 
         newestStatus.textContent=
-          "Chess.com member data is currently unavailable.";
+          "Member information is temporarily unavailable.";
 
         console.log("Newest members error:",error);
 
@@ -641,7 +546,7 @@ html,body{
   loadMemberCount();
   loadNewestMembers();
 
-  /* REFRESH EVERY 5 MINUTES */
+  /* AUTOMATIC REFRESH EVERY 5 MINUTES */
 
   setInterval(loadMemberCount,300000);
   setInterval(loadNewestMembers,300000);
